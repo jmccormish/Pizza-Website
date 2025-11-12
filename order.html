@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Online | Joe's Pizzeria</title>
+  <link rel="stylesheet" href="stylesheet.css" />
+</head>
+<body>
+
+<header>
+  <h1>🍕 Joe's Pizzeria</h1>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#menu">Menu</a></li>
+      <li><a href="order.html" class="order-btn active">Order Online</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section id="order" class="order-section">
+  <h2>🛒 Build Your Order</h2>
+
+  <div class="menu-grid">
+    <!-- PIZZAS -->
+    <div class="product">
+      <h3>Margherita Pizza</h3>
+      <p>Fresh mozzarella, tomato sauce, and basil.</p>
+      <span>$13.99</span>
+      <button onclick="addToCart('Margherita Pizza', 13.99)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <h3>Pepperoni Deluxe</h3>
+      <p>Loaded with pepperoni and mozzarella.</p>
+      <span>$14.99</span>
+      <button onclick="addToCart('Pepperoni Deluxe', 14.99)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <h3>BBQ Chicken Pizza</h3>
+      <p>Grilled chicken, BBQ sauce, onions, cheddar blend.</p>
+      <span>$15.49</span>
+      <button onclick="addToCart('BBQ Chicken Pizza', 15.49)">Add to Cart</button>
+    </div>
+
+    <!-- WINGS -->
+<section id="wings">
+  <h2>Wings</h2>
+  <div class="menu-grid">
+    <div class="product">
+      <h3>Wings</h3>
+      <p>Choose your flavor and size.</p>
+
+      <div class="wing-options">
+        <select id="wing-flavor">
+          <option value="Buffalo">Buffalo</option>
+          <option value="Garlic Parmesan">Garlic Parmesan</option>
+          <option value="Honey BBQ">Honey BBQ</option>
+          <option value="Lemon Pepper">Lemon Pepper</option>
+        </select>
+
+        <select id="wing-size">
+          <option value="6" data-price="7.99">6pc - $7.99</option>
+          <option value="12" data-price="13.99">12pc - $13.99</option>
+          <option value="24" data-price="25.99">24pc - $25.99</option>
+        </select>
+      </div>
+
+      <button onclick="addWingsToCart()">Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+<script>
+function addWingsToCart() {
+  const flavor = document.getElementById("wing-flavor").value;
+  const sizeSelect = document.getElementById("wing-size");
+  const selectedOption = sizeSelect.options[sizeSelect.selectedIndex];
+  const size = selectedOption.value;
+  const price = parseFloat(selectedOption.getAttribute("data-price"));
+
+  // ✅ Build item name and add to cart
+  const itemName = `${size}pc ${flavor} Wings`;
+  addToCart(itemName, price); // Uses your existing cart function
+}
+</script>
+
+
+    <!-- SANDWICHES -->
+    <div class="product">
+      <h3>Chicken Parmesan Sub</h3>
+      <p>Breaded chicken, marinara, mozzarella on toasted roll.</p>
+      <span>$9.99</span>
+      <button onclick="addToCart('Chicken Parmesan Sub', 9.99)">Add to Cart</button>
+    </div>
+    <div class="product">
+      <h3>Philly Cheesesteak</h3>
+      <p>Thin-sliced steak, onions, peppers, and provolone.</p>
+      <span>$10.99</span>
+      <button onclick="addToCart('Philly Cheesesteak', 10.99)">Add to Cart</button>
+    </div>
+
+    <!-- SIDES -->
+    <div class="product">
+      <h3>Garlic Knots (6pcs)</h3>
+      <p>Soft, buttery, and sprinkled with parmesan.</p>
+      <span>$5.49</span>
+      <button onclick="addToCart('Garlic Knots (6pcs)', 5.49)">Add to Cart</button>
+    </div>
+  </div>
+</section>
+
+<!-- CART SIDEBAR -->
+<div class="cart" id="cart">
+  <h3>Your Cart</h3>
+  <ul id="cartItems"></ul>
+
+  <div class="cart-summary">
+    <p>Subtotal: $<span id="subtotal">0.00</span></p>
+    <p>Tax (8%): $<span id="tax">0.00</span></p>
+    <p><strong>Total:</strong> $<span id="total">0.00</span></p>
+  </div>
+
+  <button class="checkout-btn" onclick="checkout()">Checkout</button>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div id="checkoutModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2>Order Summary</h2>
+    <ul id="checkoutList"></ul>
+    <p><strong>Total: $<span id="checkoutTotal"></span></strong></p>
+    <button class="confirm-btn" onclick="confirmOrder()">Confirm Order</button>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Joe's Pizzeria | Freshly Made with Love ❤️</p>
+</footer>
+
+<script>
+  let cart = [];
+
+  function addToCart(name, price) {
+    const existing = cart.find(item => item.name === name);
+    if (existing) {
+      existing.qty++;
+    } else {
+      cart.push({ name, price, qty: 1 });
+    }
+    renderCart();
+  }
+
+  function addWings() {
+    const flavor = document.getElementById('wingFlavor').value;
+    const name = `12pc Wings (${flavor})`;
+    addToCart(name, 13.99);
+  }
+
+  function renderCart() {
+    const cartList = document.getElementById('cartItems');
+    const subtotalEl = document.getElementById('subtotal');
+    const taxEl = document.getElementById('tax');
+    const totalEl = document.getElementById('total');
+
+    cartList.innerHTML = '';
+    let subtotal = 0;
+
+    cart.forEach((item, index) => {
+      subtotal += item.price * item.qty;
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <span>${item.name}</span>
+        <div class="qty-controls">
+          <button onclick="changeQty(${index}, -1)">−</button>
+          <span>${item.qty}</span>
+          <button onclick="changeQty(${index}, 1)">+</button>
+        </div>
+        <span>$${(item.price * item.qty).toFixed(2)}</span>
+        <button class="remove" onclick="removeItem(${index})">❌</button>
+      `;
+	  
+      cartList.appendChild(li);
+    });
+
+    const tax = subtotal * 0.08;
+    const total = subtotal + tax;
+
+    subtotalEl.textContent = subtotal.toFixed(2);
+    taxEl.textContent = tax.toFixed(2);
+    totalEl.textContent = total.toFixed(2);
+  }
+
+  function changeQty(index, delta) {
+    cart[index].qty += delta;
+    if (cart[index].qty <= 0) cart.splice(index, 1);
+    renderCart();
+  }
+
+  function removeItem(index) {
+    cart.splice(index, 1);
+    renderCart();
+  }
+
+  function checkout() {
+    if (cart.length === 0) {
+      alert('Your cart is empty!');
+      return;
+    }
+    document.getElementById('checkoutList').innerHTML = cart
+      .map(item => `<li>${item.qty}× ${item.name} — $${(item.price * item.qty).toFixed(2)}</li>`)
+      .join('');
+    document.getElementById('checkoutTotal').textContent = document.getElementById('total').textContent;
+    document.getElementById('checkoutModal').style.display = 'block';
+  }
+
+  function closeModal() {
+    document.getElementById('checkoutModal').style.display = 'none';
+  }
+
+  function confirmOrder() {
+    alert('✅ Thank you for your order! Your food will be ready soon.');
+    cart = [];
+    renderCart();
+    closeModal();
+  }
+
+  window.onclick = function(event) {
+    const modal = document.getElementById('checkoutModal');
+    if (event.target === modal) modal.style.display = 'none';
+  };
+  
+</script>
+
+</body>
+</html>

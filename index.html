@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joe's Pizzeria</title>
+  <link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+<!-- Header / Logo Section -->
+<header class="site-header">
+  <img src="logo.png" alt="Joe's Pizza" class="logo">
+  <h1 class="site-name">Joe's Pizza</h1>
+</header>
+
+  <header>
+    <h1>🍕 Joe's Pizzeria</h1>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#contact">Contact</a></li>
+		<li><a href="order.html" class="order-btn">Order Online</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <h2>Authentic, Fresh, and Delicious</h2>
+    <p>Hand-tossed pizzas, wings, and sandwiches — baked and grilled to perfection.</p>
+    <a href="#menu" class="btn">See Our Menu</a>
+  </section>
+
+  <section id="menu">
+    <h2>Our Menu</h2>
+
+    <!-- Specialty Pizzas -->
+    <div class="menu-category">
+      <h3>🍕 Specialty Pizzas</h3>
+      <div class="menu-items">
+        <div class="menu-item">
+          <h4>Margherita</h4>
+          <p>Fresh mozzarella, tomato sauce, and basil.</p>
+          <ul>
+            <li>Small $10.99</li>
+            <li>Medium $13.99</li>
+            <li>Large $16.99</li>
+          </ul>
+        </div>
+
+        <div class="menu-item">
+          <h4>Pepperoni Deluxe</h4>
+          <p>Loaded with pepperoni and a blend of mozzarella & provolone.</p>
+          <ul>
+            <li>Small $11.99</li>
+            <li>Medium $14.99</li>
+            <li>Large $17.99</li>
+          </ul>
+        </div>
+
+        <div class="menu-item">
+          <h4>BBQ Chicken</h4>
+          <p>Grilled chicken, BBQ sauce, onions, and cheddar blend.</p>
+          <ul>
+            <li>Small $12.49</li>
+            <li>Medium $15.49</li>
+            <li>Large $18.49</li>
+          </ul>
+        </div>
+
+        <div class="menu-item">
+          <h4>Veggie Supreme</h4>
+          <p>Green peppers, onions, mushrooms, black olives, and tomatoes.</p>
+          <ul>
+            <li>Small $11.49</li>
+            <li>Medium $14.49</li>
+            <li>Large $17.49</li>
+          </ul>
+        </div>
+
+        <div class="menu-item">
+          <h4>Meat Lovers</h4>
+          <p>Pepperoni, sausage, bacon, ham, and ground beef.</p>
+          <ul>
+            <li>Small $12.99</li>
+            <li>Medium $15.99</li>
+            <li>Large $18.99</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Build Your Own -->
+    <div class="menu-category">
+      <h3>🧑‍🍳 Build Your Own Pizza</h3>
+      <div class="menu-items single">
+        <div class="menu-item">
+          <p>Start with cheese and tomato base, then choose your size and toppings!</p>
+          <ul>
+            <li>Small (10") — $9.99</li>
+            <li>Medium (12") — $12.99</li>
+            <li>Large (14") — $15.99</li>
+          </ul>
+          <p><strong>Additional Toppings:</strong></p>
+          <p>$1.25 each (Small) | $1.75 each (Medium) | $2.00 each (Large)</p>
+          <p><em>Toppings:</em> Pepperoni, Sausage, Bacon, Ham, Chicken, Mushrooms, Onions, Peppers, Olives, Jalapeños, Pineapple, Spinach, Tomato</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wings -->
+    <div class="menu-category">
+      <h3>🍗 Wings</h3>
+      <div class="menu-items">
+        <div class="menu-item">
+          <h4>Traditional Wings</h4>
+          <p>Bone-in, crispy, and tossed in your choice of sauce.</p>
+          <ul>
+            <li>6 pcs — $7.99</li>
+            <li>12 pcs — $13.99</li>
+            <li>24 pcs — $25.99</li>
+          </ul>
+        </div>
+
+        <div class="menu-item">
+          <h4>Boneless Wings</h4>
+          <p>Bite-sized, all white-meat chicken pieces coated in your favorite flavor.</p>
+          <ul>
+            <li>6 pcs — $6.99</li>
+            <li>12 pcs — $12.49</li>
+            <li>24 pcs — $23.49</li>
+          </ul>
+        </div>
+
+        <div class="menu-item wide">
+          <h4>Available Flavors:</h4>
+          <p>Buffalo • BBQ • Garlic Parmesan • Honey Mustard • Mango Habanero • Sweet Chili • Lemon Pepper Dry Rub • Cajun Dry Rub</p>
+          <p><strong>Served with ranch or blue cheese.</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sandwiches -->
+    <div class="menu-category">
+      <h3>🥪 Sandwiches & Subs</h3>
+      <div class="menu-items">
+        <div class="menu-item">
+          <h4>Chicken Parmesan Sub</h4>
+          <p>Breaded chicken breast, marinara sauce, and melted mozzarella on a toasted roll.</p>
+          <span>$9.99</span>
+        </div>
+
+        <div class="menu-item">
+          <h4>Meatball Sub</h4>
+          <p>Homemade meatballs with marinara and provolone cheese.</p>
+          <span>$9.49</span>
+        </div>
+
+        <div class="menu-item">
+          <h4>Philly Cheesesteak</h4>
+          <p>Grilled steak, onions, peppers, and melted provolone on a hoagie roll.</p>
+          <span>$10.49</span>
+        </div>
+
+        <div class="menu-item">
+          <h4>Italian Sub</h4>
+          <p>Ham, salami, pepperoni, provolone, lettuce, tomato, onions, and Italian dressing.</p>
+          <span>$9.49</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Combos & Sides -->
+    <div class="menu-category">
+      <h3>🍟 Combos & Sides</h3>
+      <div class="menu-items">
+        <div class="menu-item">
+          <h4>Pizza & Drink Combo</h4>
+          <p>1 Medium 2-topping pizza + drink of choice.</p>
+          <span>$15.99</span>
+        </div>
+        <div class="menu-item">
+          <h4>Family Feast</h4>
+          <p>2 Large 3-topping pizzas + 2L soda + breadsticks.</p>
+          <span>$34.99</span>
+        </div>
+        <div class="menu-item">
+          <h4>Garlic Knots (6 pcs)</h4>
+          <p>Soft, buttery, and sprinkled with parmesan.</p>
+          <span>$5.49</span>
+        </div>
+        <div class="menu-item">
+          <h4>Cheesy Breadsticks</h4>
+          <p>Perfectly baked with melted mozzarella.</p>
+          <span>$6.49</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drinks & Desserts -->
+    <div class="menu-category">
+      <h3>🥤 Drinks & 🍰 Desserts</h3>
+      <div class="menu-items">
+        <div class="menu-item">
+          <h4>Soft Drinks</h4>
+          <p>Coke, Diet Coke, Sprite, Fanta.</p>
+          <span>$1.99 (Can) | $3.49 (2L)</span>
+        </div>
+        <div class="menu-item">
+          <h4>Bottled Water</h4>
+          <p>Pure and refreshing.</p>
+          <span>$1.49</span>
+        </div>
+        <div class="menu-item">
+          <h4>Chocolate Lava Cake</h4>
+          <p>Warm chocolate cake with a molten center.</p>
+          <span>$5.99</span>
+        </div>
+        <div class="menu-item">
+          <h4>Tiramisu Cup</h4>
+          <p>Classic Italian dessert with espresso and mascarpone.</p>
+          <span>$4.99</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <p>📍 123 Main Street, Pizza Town, USA</p>
+    <p>📞 (555) 123-4567</p>
+    <p>📧 contact@joespizzeria.com</p>
+    <p>🕒 Open Daily: 11:00 AM – 10:00 PM</p>
+  </section>
+
+  <footer>
+    <p>© 2025 Joe's Pizzeria | Freshly Made with Love ❤️</p>
+  </footer>
+
+</body>
+</html>
